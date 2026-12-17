@@ -1,0 +1,62 @@
+[package]
+name = "gitdrive"
+version = "0.1.0"
+edition = "2024"
+description = "Gestor de archivos en la nube nativo y multiplataforma impulsado por Git"
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "gitdrive"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gitdrive"
+path = "src/main.rs"
+
+[dependencies]
+# Native GPU-accelerated UI
+gpui = "0.3"
+gpui_platform = { version = "0.3", features = ["wayland", "x11"] }
+anyhow = "1"
+unicode-segmentation = "1"
+
+# Embedded Lucide SVG icons
+rust-embed = "8"
+
+# Async runtime
+tokio = { version = "1", features = ["rt-multi-thread", "process", "sync", "time", "fs", "macros"] }
+
+# Local SQLite persistence (parameterized queries)
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "macros"] }
+
+# Credential encryption at rest (AES-256-GCM) & OS keyring
+aes-gcm = "0.10"
+base64 = "0.22"
+rand = "0.8"
+keyring = { version = "3", features = ["windows-native", "apple-native", "linux-native"] }
+zeroize = { version = "1", features = ["derive"] }
+
+# Serialization, domain & utilities
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+directories = "6"
+walkdir = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+open = "5"
+
+# Structured observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
