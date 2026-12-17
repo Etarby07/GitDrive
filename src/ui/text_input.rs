@@ -31,6 +31,11 @@ actions!(
 
 /// Registers cross-platform keyboard bindings for all `TextInput` fields.
 pub fn bind_text_input_keys(cx: &mut App) {
+    #[cfg(target_os = "macos")]
+    let (select_all, paste, copy, cut) = ("cmd-a", "cmd-v", "cmd-c", "cmd-x");
+    #[cfg(not(target_os = "macos"))]
+    let (select_all, paste, copy, cut) = ("ctrl-a", "ctrl-v", "ctrl-c", "ctrl-x");
+
     cx.bind_keys([
         KeyBinding::new("backspace", InputBackspace, Some("GitDriveTextInput")),
         KeyBinding::new("delete", InputDelete, Some("GitDriveTextInput")),
@@ -41,10 +46,10 @@ pub fn bind_text_input_keys(cx: &mut App) {
         KeyBinding::new("home", InputHome, Some("GitDriveTextInput")),
         KeyBinding::new("end", InputEnd, Some("GitDriveTextInput")),
         KeyBinding::new("enter", InputSubmit, Some("GitDriveTextInput")),
-        KeyBinding::new("secondary-a", InputSelectAll, Some("GitDriveTextInput")),
-        KeyBinding::new("secondary-v", InputPaste, Some("GitDriveTextInput")),
-        KeyBinding::new("secondary-c", InputCopy, Some("GitDriveTextInput")),
-        KeyBinding::new("secondary-x", InputCut, Some("GitDriveTextInput")),
+        KeyBinding::new(select_all, InputSelectAll, Some("GitDriveTextInput")),
+        KeyBinding::new(paste, InputPaste, Some("GitDriveTextInput")),
+        KeyBinding::new(copy, InputCopy, Some("GitDriveTextInput")),
+        KeyBinding::new(cut, InputCut, Some("GitDriveTextInput")),
     ]);
 }
 

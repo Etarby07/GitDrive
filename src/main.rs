@@ -89,7 +89,7 @@ fn main() {
             sync_manager.register_drive(drive.clone()).await;
         }
     });
-    sync_manager.start_periodic_sync(settings.sync_interval_secs);
+    sync_manager.start_periodic_sync(runtime.handle(), settings.sync_interval_secs);
 
     let services = AppServices {
         tokio: runtime.handle().clone(),

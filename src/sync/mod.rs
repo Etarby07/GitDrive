@@ -198,11 +198,11 @@ impl SyncManager {
         }
     }
 
-    /// Spawns a periodic background sync loop with the configured interval in seconds.
-    pub fn start_periodic_sync(&self, interval_secs: u64) {
+    /// Spawns a periodic background sync loop on the provided Tokio runtime handle.
+    pub fn start_periodic_sync(&self, handle: &tokio::runtime::Handle, interval_secs: u64) {
         let manager = self.clone();
         let secs = interval_secs.max(15);
-        tokio::spawn(async move {
+        handle.spawn(async move {
             let mut ticker = tokio::time::interval(std::time::Duration::from_secs(secs));
             ticker.tick().await; // skip immediate tick on startup
             loop {
